@@ -18,8 +18,8 @@ CBETA 官方發佈的電子書一律以經號命名（`T0001.epub`），好處�
 | --- | --- | --- | --- |
 | **EPUB** | `T/T0001.epub` | 檔案 | ✅ |
 | **PDF**（分三次下載） | `T/T0001.pdf` | 檔案 | ✅ 三份分開執行即可 |
-| **docx** | `T/T0001/T0001_001.docx` | **資料夾** | ✅ 目前需自備對照表（見下） |
-| **odt** | `T/T0001/T0001_001.odt` | **資料夾** | ✅ 目前需自備對照表（見下） |
+| **docx** | `T/T0001/T0001_001.docx` | **資料夾** | ✅ |
+| **odt** | `T/T0001/T0001_001.odt` | **資料夾** | ✅ |
 
 docx 與 odt 是**一部典籍一個資料夾**，裡面再按卷分成 `T0001_001.docx`、`T0001_002.docx`……
 所以改名的對象是**經號資料夾**，卷檔一律維持原名：
@@ -33,18 +33,16 @@ T/T0001/               →   T/T0001_長阿含經/
 卷檔的名字（`T0001_001`）形狀剛好和「經號_經名」一樣，程式會先把它認出來，
 不會誤把卷號當成經名。不在任何經號資料夾底下的孤立卷檔則會明確略過。
 
-### docx / odt 目前需要自備對照表
+### docx / odt 的對照表
 
-現在線上的 `cbeta-docx.zip` 與 `cbeta-odt.zip` 解開後是 `docx/`、`odt/` 資料夾，
-而且**不含 `filelist_*.txt` 對照表**（epub 與 pdf 的壓縮檔都有），
-程式沒有對照表就無從得知經名。在新版發佈之前，請先自行補一份：
-
-1. 下載 epub 或 pdf 版的壓縮檔（這兩種的對照表內容完全相同，任何一份都可以）。
-2. 把裡面的 `filelist_2026r2.txt` 複製到 docx／odt 解壓後的最上層，也就是和 `T/`、`X/` 同一層。
+自 2026r3 起，`cbeta-docx.zip` 與 `cbeta-odt.zip` 和 epub／pdf 一樣內附對照表，
+解開後最上層是帶版本字串的 `cbeta_docx_2026r3/`、`cbeta_odt_2026r3/`，
+把執行檔放進去即可，不必再另外準備。
+（單部下載的 `T0099.zip` 一律不含對照表，與 epub／pdf 相同。）
 
 ```
-docx/
-├── filelist_2026r2.txt        ← 暫時從 epub 或 pdf 版複製過來
+cbeta_docx_2026r3/
+├── filelist_2026r3.txt           ← 壓縮檔內附的對照表
 ├── cbeta-ebook-renamer.command
 ├── T/
 │   └── T0001/
@@ -53,14 +51,12 @@ docx/
 └── X/
 ```
 
-epub 的對照表是完整的 4899 筆，比 docx／odt 實際收錄的部數多，這不影響使用，程式也不會發出警告。
+docx 與 odt 目前只收錄大正藏（T，2457 部）與卍續藏（X，1230 部），共 3687 部。
 
-> **新版發佈後就不用這一步了。** CBETA 已確定在 docx／odt 的壓縮檔中內附對照表，
-> 並且把最上層資料夾改成帶版本字串的 `cbeta_docx_2026r2/`、`cbeta_odt_2026r2/`（與 epub／pdf 一致）。
-> 本工具兩種結構都支援，不必更新程式。線上檔案的更新時程另行公布。
-> （單部下載的 `T0099.zip` 一律不含對照表，與 epub／pdf 相同。）
-
-docx 與 odt 目前（2026r2）只收錄大正藏（T，2457 部）與卍續藏（X，1230 部），共 3687 部。
+> **2026r2 以前下載的 docx／odt**：解開後是 `docx/`、`odt/` 資料夾，不含對照表。
+> 請從同一季 epub 或 pdf 版的壓縮檔，把 `filelist_2026r2.txt` 複製到 `docx/`、`odt/` 裡，
+> 也就是和 `T/`、`X/` 同一層。epub 的對照表是完整的 4899 筆，比 docx／odt 實際收錄的部數多，
+> 這不影響使用，程式也不會發出警告。本工具兩種結構都支援。
 
 ### 為什麼不要混用兩種對照表？
 
@@ -90,8 +86,8 @@ docx／odt 內附的對照表是 CBETA 從書目資料庫（authority catalog）
    | Windows（Arm64） | `…-windows-arm64.zip` | `cbeta-ebook-renamer.exe` |
    | Linux | `…-linux-amd64.tar.gz` | `cbeta-ebook-renamer` |
 
-2. 解壓縮，把執行檔放進解壓後的 `cbeta_epub_2026r2`（或 `cbeta_pdf_1_2026r2`、`docx`、`odt`）
-   資料夾裡，也就是有 `filelist_2026r2.txt` 的那一層。
+2. 解壓縮，把執行檔放進解壓後的 `cbeta_epub_2026r3`（或 `cbeta_pdf_1_2026r3`、`cbeta_docx_2026r3`、`cbeta_odt_2026r3`）
+   資料夾裡，也就是有 `filelist_2026r3.txt` 的那一層。
 3. 直接雙擊執行。程式會先列出預覽，確認後才會動手。
 
 想改回原本的經號檔名時，**一樣是雙擊同一個執行檔**：程式發現資料夾裡的名稱
@@ -99,8 +95,8 @@ docx／odt 內附的對照表是 CBETA 從書目資料庫（authority catalog）
 不需要另外記指令，也不需要另外一個執行檔。
 
 ```
-cbeta_epub_2026r2/
-├── filelist_2026r2.txt           ← 經號與經名的對照表
+cbeta_epub_2026r3/
+├── filelist_2026r3.txt           ← 經號與經名的對照表
 ├── cbeta-ebook-renamer.command   ← 把執行檔放這裡（Windows 是 .exe）
 ├── T/
 │   ├── T0001.epub
@@ -139,10 +135,10 @@ cbeta_epub_2026r2/
 
 ```bash
 cbeta-ebook-renamer                                  # 放在 epub 資料夾裡直接執行
-cbeta-ebook-renamer -dry-run ~/Downloads/cbeta_epub_2026r2   # 只預覽，不改任何東西
-cbeta-ebook-renamer -yes     ~/Downloads/cbeta_epub_2026r2   # 不詢問直接執行（供腳本使用）
-cbeta-ebook-renamer -restore ~/Downloads/cbeta_epub_2026r2   # 改回原本的經號檔名
-cbeta-ebook-renamer -dry-run ~/Downloads/docx                # docx/odt 改的是經號資料夾
+cbeta-ebook-renamer -dry-run ~/Downloads/cbeta_epub_2026r3   # 只預覽，不改任何東西
+cbeta-ebook-renamer -yes     ~/Downloads/cbeta_epub_2026r3   # 不詢問直接執行（供腳本使用）
+cbeta-ebook-renamer -restore ~/Downloads/cbeta_epub_2026r3   # 改回原本的經號檔名
+cbeta-ebook-renamer -dry-run ~/Downloads/cbeta_docx_2026r3   # docx/odt 改的是經號資料夾
 ```
 
 （macOS 的執行檔名為 `cbeta-ebook-renamer.command`，Windows 為 `cbeta-ebook-renamer.exe`，
@@ -210,9 +206,8 @@ cbeta-ebook-renamer -dry-run ~/Downloads/docx                # docx/odt 改的�
   建議解壓到較短的路徑，例如 `D:\cbeta\`。
 - 對照表以逗號分隔，若未來 CBETA 的經名中出現半形逗號，解析會出錯（目前 4899 筆皆無）。
 - Windows 版本目前只做過交叉編譯與靜態檢查，尚未在實機上實際跑過。
-- 目前線上的 docx 與 odt 下載檔不含對照表，需自行從 epub 或 pdf 版複製一份；
-  且最上層資料夾叫 `docx`／`odt`，不帶版本字串，因此無法自動比對資料夾與對照表的版本是否一致。
-  新版發佈後這兩點都會解決，原因見上方「支援的格式」。
+- 2026r2 以前的 docx 與 odt 下載檔最上層資料夾叫 `docx`／`odt`，不帶版本字串，
+  因此無法自動比對資料夾與對照表的版本是否一致。2026r3 起已改為 `cbeta_docx_2026r3/` 等帶版本字串的名稱。
 - PDF 版分三次下載，每一份都附完整的 4899 筆對照表，所以單獨處理某一份時
   「檔案數少於對照表筆數」是正常的，程式不會為此發出警告。
   三份的對照表內容完全相同（md5 一致），隨便用哪一份都可以。
