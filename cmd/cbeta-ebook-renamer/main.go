@@ -17,7 +17,7 @@ import (
 	"strings"
 )
 
-const version = "1.2.1"
+const version = "1.2.2"
 
 var (
 	flagDryRun  = flag.Bool("dry-run", false, "只顯示預覽，不實際改名")
